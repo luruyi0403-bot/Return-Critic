@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Return-Critic</title>
+    <meta
+      name="description"
+      content="Return-Critic bridges representation goals and reinforcement learning goals through episode-level return prediction for efficient visual reinforcement learning."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#top">Return-Critic</a>
+        <div class="nav-links">
+          <a href="#abstract">Abstract</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#citation">Citation</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="venue">ICML 2026</p>
+          <h1>Return-Critic: Bridging Goal Discrepancy for Efficient Visual Reinforcement Learning</h1>
+          <p class="authors">
+            Ruyi Lu, Xuesong Wang, Hengrui Zhang, Yuhu Cheng
+          </p>
+          <p class="affiliation">
+            School of Information and Control Engineering, China University of Mining and Technology
+          </p>
+          <div class="actions" aria-label="Project links">
+            <a class="button primary" href="assets/Return-Critic.pdf">Paper</a>
+            <a class="button" href="https://github.com/luruyi0403-bot/Return-Critic">Code</a>
+            <a class="button" href="#citation">BibTeX</a>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <img src="assets/rc-framework.png" alt="Return-Critic framework diagram">
+          <figcaption>Episode-level return prediction guides the visual encoder toward return-relevant representations.</figcaption>
+        </figure>
+      </section>
+
+      <section id="abstract" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Abstract</p>
+          <h2>Learning representations aligned with long-horizon return.</h2>
+        </div>
+        <p class="lead">
+          Sample inefficiency remains a challenge in pixel-based visual reinforcement learning, primarily due to ineffective state representation learning. Return-Critic introduces an auxiliary return prediction objective that samples partial frames from an episode, encodes them with a shared visual encoder, and uses a lightweight Transformer to predict episode return. The resulting attention weights highlight important frames and support prioritized critic updates.
+        </p>
+      </section>
+
+      <section id="method" class="section two-column">
+        <div>
+          <p class="eyebrow">Method</p>
+          <h2>Return prediction as auxiliary supervision.</h2>
+          <p>
+            Return-Critic adds a global episodic signal to visual reinforcement learning. State-action tokens sampled from an episode are passed through a Longformer encoder, and the CLS representation predicts the episode return. This design encourages the shared encoder to preserve information that matters for long-term performance rather than only immediate rewards.
+          </p>
+        </div>
+        <figure class="figure-panel">
+          <img src="assets/rc-framework.png" alt="Architecture of the Return-Critic auxiliary framework">
+          <figcaption>RC framework with return prediction and attention-derived key scores.</figcaption>
+        </figure>
+      </section>
+
+      <section id="results" class="section two-column reverse">
+        <figure class="figure-panel">
+          <img src="assets/saliency-comparison.png" alt="Saliency map comparison across auxiliary tasks">
+          <figcaption>Return-Critic focuses on compact, return-relevant regions compared with prior auxiliary tasks.</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">Highlights</p>
+          <h2>Efficient visual RL on online and offline benchmarks.</h2>
+          <ul class="check-list">
+            <li>Bridges the discrepancy between representation learning objectives and return maximization.</li>
+            <li>Uses attention-derived key scores for prioritized critic updates.</li>
+            <li>Reports a 68% average performance boost across nine challenging DMControl tasks.</li>
+            <li>Evaluated on both online DMControl and offline V-D4RL benchmarks.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="citation" class="section citation-section">
+        <div class="section-heading">
+          <p class="eyebrow">Citation</p>
+          <h2>BibTeX</h2>
+        </div>
+        <pre><code>@inproceedings{lu2026returncritic,
+  title={Return-Critic: Bridging Goal Discrepancy for Efficient Visual Reinforcement Learning},
+  author={Lu, Ruyi and Wang, Xuesong and Zhang, Hengrui and Cheng, Yuhu},
+  booktitle={Proceedings of the International Conference on Machine Learning},
+  year={2026}
+}</code></pre>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Return-Critic</span>
+      <span>Proceedings of the 43rd International Conference on Machine Learning, Seoul, South Korea.</span>
+    </footer>
+  </body>
+</html>

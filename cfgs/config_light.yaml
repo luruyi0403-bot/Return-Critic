@@ -1,0 +1,26 @@
+defaults:
+  - config
+  - _self_
+
+experiment: rc_light
+save_video: false
+save_train_video: false
+
+agent:
+  temporal_args:
+    dim: 100
+    depth: 1
+    heads: 1
+    dim_head: 64
+    mlp_dim: 512
+    attention_window: 32
+    attention_mode: sliding_chunks
+    dropout: 0.0
+    emb_dropout: 0.0
+    pool: cls
+  lambda_cls: 0.0
+  aux_update_every_steps: 8
+
+hydra:
+  run:
+    dir: ./exp_local_rc_light/${now:%Y.%m.%d}/${now:%H%M%S}_${hydra.job.override_dirname}
